@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeNotes — Editor de Código & Anotações</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Monaco Editor (mesmo motor do VS Code) -->
+  <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js"></script>
+</head>
+<body>
+  <div id="app">
+    <!-- Barra superior estilo Sublime / VS -->
+    <header id="titlebar">
+      <div class="titlebar-left">
+        <span class="app-icon">◈</span>
+        <span class="app-name">CodeNotes</span>
+        <span class="file-info" id="current-file">Sem título</span>
+        <span class="dirty-indicator" id="dirty-dot" title="Modificado"></span>
+      </div>
+      <div class="titlebar-right">
+        <button class="tb-btn" id="btn-new" title="Nova nota (Ctrl+N)">＋ Nova</button>
+        <button class="tb-btn" id="btn-save" title="Salvar agora (Ctrl+S)">💾 Salvar</button>
+        <button class="tb-btn" id="btn-theme" title="Alternar tema">🌓 Tema</button>
+        <button class="tb-btn" id="btn-mode" title="Alternar modo">🗒 Modo</button>
+      </div>
+    </header>
+
+    <div id="main">
+      <!-- Sidebar estilo Notes / VS Explorer -->
+      <aside id="sidebar">
+        <div class="sidebar-header">
+          <input type="text" id="search-notes" placeholder="Buscar notas..." />
+        </div>
+        <div class="sidebar-section">
+          <div class="section-title">Notas</div>
+          <ul id="notes-list"></ul>
+        </div>
+        <div class="sidebar-footer">
+          <small id="auto-save-status">Salvamento automático ativo</small>
+        </div>
+      </aside>
+
+      <!-- Área principal do editor -->
+      <div id="editor-area">
+        <div id="tabs"></div>
+        <div id="monaco-container"></div>
+      </div>
+    </div>
+
+    <!-- Status bar estilo VS / Sublime -->
+    <footer id="statusbar">
+      <div class="status-left">
+        <span id="status-lang">Texto</span>
+        <span id="status-pos">Ln 1, Col 1</span>
+      </div>
+      <div class="status-right">
+        <span id="status-encoding">UTF-8</span>
+        <span id="status-autosave">Auto-save: 1s</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
