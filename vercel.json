@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "name": "codenotes-editor",
+  "builds": [
+    { "src": "**", "use": "@vercel/static" }
+  ],
+  "routes": [
+    { "src": "/(.*)", "dest": "/$1" }
+  ]
+}
